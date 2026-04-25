@@ -1,0 +1,218 @@
+Here's the complete updated file with all 4 changes applied precisely:
+
+```html
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Telugu Academy Studio v5.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<style>
+:root{
+  --bg:#EEF2F7;--s1:#fff;--s2:#F8FAFB;--s3:#EEF2F7;--bd:#DDE3EE;
+  --pr:#1A56DB;--pr2:#1E40AF;--pdim:rgba(26,86,219,.08);
+  --ok:#059669;--dn:#DC2626;--wn:#D97706;
+  --t1:#111827;--t2:#6B7280;--t3:#9CA3AF;
+}
+,::before,::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+.app{max-width:1180px;margin:0 auto;padding:18px 14px 130px}
+.hdr{text-align:center;padding:20px 0 14px}
+.hdr-chip{display:inline-flex;align-items:center;gap:6px;background:var(--pdim);border:1px solid rgba(26,86,219,.2);color:var(--pr);padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+.hdr h1{font-size:clamp(1.5rem,4vw,2rem);font-weight:900;margin-bottom:4px}
+.hdr h1 span{color:var(--pr)}
+.hdr p{color:var(--t2);font-size:12px}
+.panel{background:var(--s1);border:1px solid var(--bd);border-radius:14px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05);transition:border-color .2s}
+.panel.s-active{border-color:var(--pr);box-shadow:0 0 0 3px var(--pdim)}
+.panel.s-done{border-color:rgba(5,150,105,.4)}
+.phdr{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
+.phdr:hover{background:var(--s2)}
+.pbadge{width:28px;height:28px;border-radius:50%;background:var(--s3);border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--t2);flex-shrink:0;transition:.2s}
+.panel.s-active .pbadge{background:var(--pdim);border-color:var(--pr);color:var(--pr)}
+.panel.s-done .pbadge{background:rgba(5,150,105,.1);border-color:var(--ok);color:var(--ok)}
+.ptw{flex:1;min-width:0}
+.ptitle{font-size:13px;font-weight:700}
+.pdesc{font-size:11px;color:var(--t2);margin-top:1px}
+.pacts{display:flex;gap:7px;flex-wrap:wrap;flex-shrink:0}
+.pbody{padding:16px;border-top:1px solid var(--bd);display:none}
+.pbody.open{display:block}
+.pchev{color:var(--t3);font-size:11px;flex-shrink:0;transition:.2s}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.fld label{display:block;font-size:10px;color:var(--t2);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:8px 11px;color:var(--t1);font-size:12px;outline:none;font-family:inherit;transition:border-color .2s;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--pr);background:#fff}
+.voice-highlight{border:2px solid var(--ok)!important;background:rgba(5,150,105,.04)!important}
+.img-key-wrap{margin-top:10px;padding:10px;background:rgba(217,119,6,.06);border:1px solid rgba(217,119,6,.2);border-radius:8px;display:none}
+.img-key-wrap.visible{display:block}
+.hr{height:1px;background:var(--bd);margin:12px 0}
+.udrop{border:2px dashed var(--bd);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:.2s}
+.udrop:hover,.udrop.over{border-color:var(--pr);background:var(--pdim)}
+.udrop.loaded{border:2px solid var(--ok);background:rgba(5,150,105,.04)}
+.pg{margin:8px 0}
+.pg-lbl{display:flex;justify-content:space-between;font-size:10px;color:var(--t2);margin-bottom:4px}
+.pg-track{height:5px;background:var(--s3);border-radius:3px;overflow:hidden}
+.pg-bar{height:100%;border-radius:3px;transition:width .4s ease;width:0}
+.pg-bar.blue{background:linear-gradient(90deg,#1565C0,#3B82F6)}
+.pg-bar.green{background:linear-gradient(90deg,var(--ok),#34D399)}
+.pg-bar.gold{background:linear-gradient(90deg,#B45309,#F59E0B)}
+.st{padding:8px 12px;border-radius:8px;font-size:11px;margin:6px 0;border:1px solid;line-height:1.6}
+.st.info{background:var(--pdim);border-color:rgba(26,86,219,.15);color:var(--pr)}
+.st.ok{background:rgba(5,150,105,.06);border-color:rgba(5,150,105,.2);color:var(--ok)}
+.st.err{background:rgba(220,38,38,.05);border-color:rgba(220,38,38,.2);color:var(--dn)}
+.st.warn{background:rgba(217,119,6,.06);border-color:rgba(217,119,6,.2);color:var(--wn)}
+.dpg{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:8px 0}
+.dpg label{font-size:10px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:5px}
+.chunks-wrap{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+/ Chunk cards /
+.ck{background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:border-color .2s}
+.ck:hover{border-color:rgba(26,86,219,.3)}
+.ck-hdr{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--s2);border-bottom:1px solid var(--bd);cursor:pointer;user-select:none}
+.ck-hdr:hover{background:#EFF3F8}
+.ck-num{background:var(--pr);color:#fff;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:800;flex-shrink:0}
+.ck-title-in{flex:1;background:transparent;border:none;outline:none;font-family:inherit;font-size:13px;font-weight:700;color:var(--t1);min-width:0}
+.ck-title-in:focus{background:var(--pdim);padding:2px 6px;border-radius:4px}
+.ck-type-sel{font-size:10px;border:1px solid var(--bd);background:#fff;color:var(--t2);padding:3px 7px;border-radius:5px;font-family:inherit;cursor:pointer;outline:none;flex-shrink:0}
+.ck-dur{font-size:9px;color:var(--t3);flex-shrink:0}
+.ck-chev{color:var(--t3);font-size:10px;flex-shrink:0}
+.ck-body{display:grid;grid-template-columns:1fr 320px;gap:0}
+@media(max-width:760px){.ck-body{grid-template-columns:1fr}}
+.ck-left{padding:14px;display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--s3)}
+.ck-sec label{font-size:10px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:5px}
+.ck-ta{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;font-size:12px;font-family:'Noto Sans Telugu','Inter',sans-serif;color:var(--t1);outline:none;resize:vertical;line-height:1.8;min-height:90px;transition:border-color .2s}
+.ck-ta:focus{border-color:var(--pr);background:#fff}
+.ck-ta.kp{min-height:70px;font-family:'Inter',sans-serif;line-height:1.6}
+.ck-ta.ip{min-height:55px;font-size:11px;font-family:'Inter',sans-serif;line-height:1.5;color:var(--t2)}
+.ip-sec{display:none}
+.ip-sec.show{display:block}
+.ck-right{padding:13px;background:#FAFBFD;display:flex;flex-direction:column;gap:10px}
+.slide-thumb{width:100%;aspect-ratio:16/9;background:var(--s3);border-radius:8px;overflow:hidden;position:relative;border:1px solid var(--bd)}
+.slide-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.slide-thumb .thumb-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--s3)}
+.slide-thumb .thumb-spin{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.85)}
+.slide-thumb .thumb-acts{position:absolute;bottom:4px;right:4px;display:flex;gap:3px;opacity:0;transition:.2s}
+.slide-thumb:hover .thumb-acts{opacity:1}
+.audio-player{background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:10px;display:flex;align-items:center;gap:8px}
+.ap-btn{width:30px;height:30px;border-radius:50%;background:var(--pr);border:none;color:#fff;font-size:11px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.15s}
+.ap-btn:hover{background:var(--pr2);transform:scale(1.05)}
+.ap-btn.pending{background:var(--s3);color:var(--t3);cursor:default}
+.ap-btn.error{background:rgba(220,38,38,.1);color:var(--dn);cursor:default}
+.ap-meta{flex:1;min-width:0}
+.ap-title{font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-dur{font-size:9px;color:var(--t2);margin-top:1px}
+.ap-range{width:100%;height:3px;-webkit-appearance:none;background:var(--bd);border-radius:2px;cursor:pointer;accent-color:var(--pr);margin-top:4px;display:block}
+.ap-status{font-size:9px;color:var(--t3);margin-top:3px}
+/ Footer buttons with regen /
+.ck-footer{padding:10px 14px;border-top:1px solid var(--bd);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#FAFBFD}
+.ck-status{flex:1;font-size:10px;color:var(--t3);min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-group{display:flex;gap:3px;align-items:center}
+.badge-ok{background:rgba(5,150,105,.1);color:var(--ok);border:1px solid rgba(5,150,105,.2);border-radius:20px;padding:1px 8px;font-size:9px;font-weight:700}
+.badge-err{background:rgba(220,38,38,.07);color:var(--dn);border:1px solid rgba(220,38,38,.15);border-radius:20px;padding:1px 8px;font-size:9px;font-weight:700}
+.badge-info{background:var(--pdim);color:var(--pr);border:1px solid rgba(26,86,219,.15);border-radius:20px;padding:1px 8px;font-size:9px;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:8px;border:none;cursor:pointer;font-size:11px;font-weight:700;transition:.15s;white-space:nowrap;font-family:inherit}
+.btn-pr{background:var(--pr);color:#fff}
+.btn-pr:hover:not(:disabled){background:var(--pr2);transform:translateY(-1px)}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-ok:hover:not(:disabled){background:#047857;transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1px solid var(--bd);color:var(--t2)}
+.btn-ghost:hover:not(:disabled){border-color:var(--pr);color:var(--pr);background:var(--pdim)}
+.btn-regen{background:var(--pdim);border:1px solid rgba(26,86,219,.18);color:var(--pr)}
+.btn-regen:hover:not(:disabled){background:rgba(26,86,219,.14)}
+.btn-audio{background:rgba(5,150,105,.08);border:1px solid rgba(5,150,105,.2);color:var(--ok)}
+.btn-audio:hover:not(:disabled){background:rgba(5,150,105,.15)}
+.btn-img{background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.2);color:var(--wn)}
+.btn-img:hover:not(:disabled){background:rgba(217,119,6,.15)}
+.btn-regen2{background:rgba(107,114,128,.08);border:1px solid rgba(107,114,128,.25);color:#374151}
+.btn-regen2:hover:not(:disabled){background:rgba(107,114,128,.16);border-color:#9CA3AF}
+.btn-xs{padding:4px 9px;font-size:10px;border-radius:5px}
+.btn-sm{padding:6px 11px;font-size:11px}
+.btn-lg{padding:10px 22px;font-size:13px;border-radius:10px}
+.btn-xl{padding:11px 26px;font-size:14px;border-radius:10px;font-weight:800}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
+.spin{width:11px;height:11px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;flex-shrink:0}
+.spin-pr{border-color:rgba(26,86,219,.15);border-top-color:var(--pr)}
+.spin-ok{border-color:rgba(5,150,105,.15);border-top-color:var(--ok)}
+.spin-wn{border-color:rgba(217,119,6,.15);border-top-color:var(--wn)}
+@keyframes sp{to{transform:rotate(360deg)}}
+/ Bottom bar */
+.gen-all-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:2px solid var(--bd);padding:8px 16px;display:flex;align-items:center;gap:8px;justify-content:center;z-index:100;flex-wrap:wrap;box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.gen-all-info{font-size:11px;color:var(--t2);white-space:nowrap}
+.gen-all-info strong{color:var(--t1)}
+.bar-sep{width:1px;height:28px;background:var(--bd);flex-shrink:0}
+.vres{text-align:center}
+.vres video{width:100%;border-radius:10px;margin-bottom:10px;background:#000;max-height:450px}
+.vacts{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.toasts{position:fixed;bottom:80px;right:16px;display:flex;flex-direction:column;gap:5px;z-index:9999}
+.toast{background:#fff;border:1px solid var(--bd);border-radius:9px;padding:9px 13px;font-size:11px;max-width:290px;animation:tin .2s ease;box-shadow:0 3px 14px rgba(0,0,0,.1);line-height:1.5}
+.toast.ok{border-color:rgba(5,150,105,.3);color:var(--ok)}
+.toast.err{border-color:rgba(220,38,38,.3);color:var(--dn)}
+.toast.warn{border-color:rgba(217,119,6,.3);color:var(--wn)}
+.toast.info{color:var(--pr)}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hidden{display:none!important}
+.mt10{margin-top:10px}
+.flex-gap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.save-keys-row{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;background:var(--s2);border-radius:8px;border:1px solid var(--bd)}
+.save-keys-row span{font-size:11px;color:var(--t2);flex:1}
+.voice-row{background:rgba(5,150,105,.05);border:1px solid rgba(5,150,105,.25);border-radius:10px;padding:12px;margin-top:8px}
+.voice-row label{color:var(--ok)!important}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="hdr">
+  <div class="hdr-chip">🎓 Telugu Academy Studio v5.0</div>
+  <h1>Script → Full Slides + Audio → <span>Video</span></h1>
+  <p>Rich two-column slides · AI expands content · Generate all images or all audios in one click</p>
+</div>
+
+<!-- CONFIG -->
+<div class="panel" id="p0">
+  <div class="phdr" onclick="togglePanel('p0')">
+    <div class="pbadge" id="b0">⚙</div>
+    <div class="ptw"><div class="ptitle">Configuration & API Keys</div><div class="pdesc">OpenAI · ElevenLabs · Image model · Brand</div></div>
+    <span class="pchev" id="p0chev">▼</span>
+  </div>
+  <div class="pbody open" id="p0body">
+    <div class="g2">
+      <div class="fld"><label>OpenAI API Key (GPT-4o + DALL-E)</label><input type="password" id="oaKey" placeholder="sk-..."/></div>
+      <div class="fld"><label>ElevenLabs API Key</label><input type="password" id="elKey" placeholder="ElevenLabs key"/></div>
+    </div>
+    <!-- Voice ID prominently editable -->
+    <div class="voice-row">
+      <div class="g2">
+        <div class="fld"><label>🎙 Voice ID — Edit anytime to change voice</label><input type="text" id="voiceId" class="voice-highlight" value="LQ2auZHpAQ9h4azztqMT" placeholder="Paste ElevenLabs Voice ID here"/></div>
+        <div class="fld"><label>ElevenLabs Model ID</label><input type="text" id="elModel" value="elevenv3" placeholder="elevenv3 / elevenmultilingualv2"/></div>
+      </div>
+      <div style="font-size:10px;color:var(--ok);margin-top:5px">💡 Find Voice IDs at elevenlabs.io/voice-library — copy the ID and paste above</div>
+    </div>
+    <div class="hr"></div>
+    <div class="g3">
+      <div class="fld"><label>🖼 Image AI Model</label>
+        <select id="imgModel" onchange="onImgModelChange()">
+          <option value="dall-e-3">DALL-E 3 (OpenAI key) ⭐ Best quality</option>
+          <option value="dall-e-2">DALL-E 2 (OpenAI key) — Faster</option>
+          <option value="sd3.5">Stable Diffusion 3.5 Large (Stability AI)</option>
+          <option value="sdxl">Stable Diffusion XL (Stability AI)</option>
+          <option value="flux-together-free">FLUX.1 Schnell FREE (Together AI)</option>
+          <option value="flux-together-pro">FLUX.1 Pro (Together AI)</option>
+          <option value="flux-fal">FLUX.1 Dev (fal.ai)</option>
+          <option value="ideogram">Ideogram V2 (Ideogram key)</option>
+        </select>
+      </div>
+      <div class="fld"><label>Brand / Academy Name</label><input type="text" id="brandName" value="My Academy"/></div>
+      <div class="fld"><label>Exam Category</label>
+        <select id="examCat">
+          <option value="APPSC">APPSC — Andhra Pradesh PSC</option>
+          <option value="TSPSC">TSPSC — Telangana PSC</option>
+          <option value="UPSC">UPSC Civil Services</option>
+          <option value="SSC">SSC / Railway</option>
+        </select>
+      </div>
+      <!-- CHANGE 1: Replaced secPer dropdown with wordsPerChunk -->
+      <div class="fld"><label>📝 Words Per Chunk <span style="color:var(--ok);font-weight
